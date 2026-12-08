@@ -26,3 +26,25 @@ export function fieldsFor(text, maxYear = new Date().getFullYear()+1) {
   const price=single((labeled.length?labeled:eligible.flatMap(euros)).filter(x=>fits(x,1,1000000)));
   return {name,year,distance,price};
 }
+
+/** One listing, several frames. Never pick an arbitrary winner for conflicting data. */
+export function combineFields(readings) {
+  const values = {name:"", year:null, distance:null, price:null};
+  const conflicts = [];
+  for (const key of Object.keys(values)) {
+    const seen = new Map();
+    for (const r of readings) {
+      const v = r?.[key];
+      if (key === "name") {
+        if (typeof v !== "string" || !v.trim()) continue;
+        const id = v.normalize("NFC").toLocaleLowerCase("lt").trim().replace(/\s+/g," ");
+        if (!seen.has(id)) seen.set(id,v.trim());
+      } else if (Number.isFinite(v)) {
+        seen.set(v,v);
+      }
+    }
+    if (seen.size === 1) values[key] = seen.values().next().value;
+    if (seen.size > 1) conflicts.push(key);
+  }
+  return {values, conflicts};
+}

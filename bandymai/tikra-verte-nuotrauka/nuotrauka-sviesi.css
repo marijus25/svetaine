@@ -181,3 +181,47 @@ body.tv-nuotrauka {
 @media (max-width:340px) {
   .tv-veiksmai, .tv-laukai { grid-template-columns:minmax(0,1fr); }
 }
+
+/* Vienas aiškus pirmas veiksmas: telefone kamera, kompiuteryje QR kodas. */
+.tv-veiksmai { grid-template-columns:minmax(0,1fr); gap:8px; }
+.tv-veiksmai #ocr-upload, .tv-veiksmai #ocr-camera, .tv-telefonu .tv-mygtukas { width:100%; }
+.tv-telefonu summary { cursor:pointer; display:block; list-style:none; }
+.tv-telefonu summary::-webkit-details-marker { display:none; }
+.tv-telefonu summary span[aria-hidden] { margin-left:.6em; line-height:1; font-size:1.2em; }
+.tv-qr-panel {
+  display:flex; align-items:center; gap:15px; padding:10px;
+  margin-top:8px; border:1px solid var(--tv-line); border-radius:11px; background:#fff;
+}
+.tv-qr-panel img { width:136px; height:auto; flex:none; }
+.tv-qr-panel p { margin:0; color:var(--tv-pastaba); font-size:.9rem; line-height:1.45; }
+@media (pointer:coarse) {
+  .tv-veiksmai #ocr-camera { display:inline-flex; }
+  .tv-telefonu { display:none; }
+}
+.tv-kadrai { margin:0 0 15px; }
+.tv-kadrai h3 { color:var(--tv-tekstas); font-size:.94rem; margin:0 0 7px; }
+.tv-kadrai ul { display:grid; gap:4px; padding:0; margin:0; list-style:none; }
+.tv-kadrai li {
+  display:flex; justify-content:space-between; align-items:center; gap:10px;
+  padding:0 8px; min-height:40px; border:1px solid var(--tv-line); border-radius:8px;
+  color:var(--tv-pastaba); font-size:.87rem;
+}
+.tv-kadrai button, .tv-auto-laukas button {
+  min-height:40px; padding:5px 8px; border:0; background:none; color:var(--tv-akcentas);
+  cursor:pointer; text-decoration:underline; text-underline-offset:2px; font:650 .88rem/1.2 system-ui,sans-serif;
+}
+.tv-kadrai button:disabled,.tv-auto-laukas button:disabled { opacity:.63; cursor:wait; }
+.tv-auto-laukai { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+.tv-auto-laukas {
+  background:#f7f8f2; border:1px solid var(--tv-line); border-radius:9px; padding:6px 9px;
+  min-width:0; color:var(--tv-tekstas); font-size:.88rem;
+}
+.tv-auto-laukas > b { display:block; }
+.tv-auto-laukas > button { padding-left:0; }
+.tv-auto-mini img { width:100%; height:86px; object-fit:cover; border-radius:6px; margin:0!important; }
+#auto-foto-busena:not(:empty) { margin-top:9px; }
+@media (max-width:360px) {
+  .tv-qr-panel { flex-direction:column; }
+}
+.tv-kadrai li img { width:42px; height:32px; object-fit:cover; border-radius:4px; flex:none; }
+.tv-kadrai li span { flex:1; }

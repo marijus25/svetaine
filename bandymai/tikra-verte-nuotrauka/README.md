@@ -1,5 +1,7 @@
 # Tikra vertė: nuotrauka
 
-Tos pačios svetainės bandymas: pasirinkite nuotrauką ar ekrano kopiją, patikrinkite nuskaitytus keturis laukus ir paskaičiuokite orientacinį pavyzdžio įvertį. Fotografuojant kompiuterio ekraną, QR kodas atidaro tą patį puslapį telefone. Įrenginiai nesinchronizuojami.
+Telefone pirmiausia atveriama kamera, kompiuteryje rodomas QR kodas tam pačiam puslapiui. Galima pridėti iki aštuonių **to paties skelbimo** nuotraukų ar ekrano kopijų. Iš kadrų sujungiami modelis, metai, rida ir kaina; laukai su skirtingomis reikšmėmis paliekami patikslinti. Kadrą galima pašalinti, kad likę duomenys persiskaičiuotų.
 
-[Tesseract.js](https://github.com/naptha/tesseract.js) (6.0.1) ir lietuvių kalbos atpažinimo duomenys parsisiunčiami tik pradėjus bandymą. Vaizdo pikseliai apdorojami vietoje, naršyklėje; nenaudojama skelbimų platformų API ir nesiunčiamos nuotraukos. Vertinimo kataloge yra tik sugalvotas „Orion“ pavyzdys. Neskelbiama, kad tai rinkos vertinimas.
+Atskirai galima peržiūrėti iki keturių automobilio išorės vaizdų. Jie nerodomi OCR ir nekeičia įverčio. Kainos skaičiavimui naudojamas tik išgalvotas „Orion“ pavyzdys. Rinkos ir vaizdinio būklės vertinimo varikliai neprijungti.
+
+[Tesseract.js](https://github.com/naptha/tesseract.js) (6.0.1) ir lietuvių kalbos atpažinimo duomenys parsisiunčiami tik pradėjus bandymą. Vaizdai apdorojami naršyklėje, nesiunčiami, neperduodami tarp įrenginių ir užvėrus puslapį neišlieka.

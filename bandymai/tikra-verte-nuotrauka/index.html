@@ -12,7 +12,7 @@
   <link rel="icon" href="aidas.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pradzios-juosta.css">
-  <link rel="stylesheet" href="nuotrauka-sviesi.css">
+  <link rel="stylesheet" href="nuotrauka-sviesi.css?v=kadrai">
 </head>
 <body class="tv-nuotrauka" data-puslapis="skelbimas">
 
@@ -24,7 +24,7 @@
       <section class="tv-intro" aria-labelledby="tv-pavadinimas">
         <p class="tv-kategorija">Automobilių kainų patikra</p>
         <h1 id="tv-pavadinimas">Kiek vertas šis automobilis?</h1>
-        <p class="tv-lead">Nufotografuokite skelbimą arba įkelkite ekrano kopiją. Iš jos nuskaitysime modelį, metus, ridą ir kainą.</p>
+        <p class="tv-lead">Nufotografuokite skelbimą arba įkelkite ekrano kopiją. Iš kelių kadrų surinksime modelį, metus, ridą ir kainą.</p>
         <div class="tv-nuotraukos" aria-hidden="true">
           <img class="tv-auto-pagrindinis" src="auto-pagrindinis.webp" width="960" height="540" alt="" fetchpriority="high">
           <img class="tv-auto-antras" src="auto-antras.webp" width="460" height="503" alt="">
@@ -36,21 +36,32 @@
           <span class="tv-ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M8 8l4-4 4 4M12 4v11"/></svg></span>
           <div>
             <h2 id="tv-ikelimas">Įkelkite skelbimo nuotrauką</h2>
-            <p>Pasirinkite JPG, PNG arba WebP failą.</p>
+            <p>Pradėkite nuo skelbimo antraštės ir kainos.</p>
           </div>
         </div>
         <input id="gNuoroda" type="hidden">
         <input id="bandymoPavyzdys" type="hidden">
         <div class="tv-veiksmai">
-          <button type="button" class="tv-mygtukas tv-pagrindinis" id="ocr-upload" disabled>Pasirinkti nuotrauką</button>
-          <button type="button" class="tv-mygtukas tv-antrinis" id="ocr-camera" disabled>Fotografuoti</button>
-          <button type="button" class="tv-pavyzdys" id="ocr-demo" disabled>Išbandyti su nuotrauka</button>
+          <button type="button" class="tv-mygtukas tv-pagrindinis" id="ocr-camera" disabled>Fotografuoti skelbimą</button>
+          <details id="telefonu" class="tv-telefonu">
+            <summary><span class="tv-mygtukas tv-pagrindinis">Fotografuoti telefonu <span aria-hidden="true">▦</span></span></summary>
+            <div class="tv-qr-panel">
+              <img src="telefonui.svg" width="176" height="176" alt="QR kodas puslapiui atidaryti telefone">
+              <p>Nuskaitykite kodą telefonu. Tada kompiuteryje grįžkite į skelbimą ir telefonu nufotografuokite jo duomenis. Rezultatas bus telefone.</p>
+            </div>
+          </details>
+          <button type="button" class="tv-mygtukas tv-antrinis" id="ocr-upload" disabled>Įkelti nuotraukas ar ekrano kopijas</button>
+          <button type="button" class="tv-pavyzdys" id="ocr-demo" disabled>Išbandyti su dviem pavyzdžio kadrais</button>
         </div>
-      <input id="ocr-file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
-      <input id="ocr-capture" type="file" accept="image/*" capture="environment" hidden>
-      <p class="tv-privatumas">Nuotrauka lieka jūsų įrenginyje. Fotografuodami neįtraukite pardavėjo kontaktų.</p>
-      <p class="tv-busena" id="ocr-busena" role="status"></p>
-      <p class="tv-bandymo-riba"><strong>Bandymo versija.</strong> Nuotraukų nuskaitymas veikia. Kainos skaičiavimą galima išbandyti su pavyzdžiu; tikrų automobilių rinkos įvertis dar neprijungtas.</p>
+        <input id="ocr-file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" multiple hidden>
+        <input id="ocr-capture" type="file" accept="image/*" capture="environment" hidden>
+        <p class="tv-privatumas">Jei duomenys netelpa ekrane, slinkite tuo pačiu skelbimu ir pridėkite daugiau kadrų. Įtraukite modelį, metus, ridą ir kainą, bet ne pardavėjo kontaktus. Nuotraukos lieka šiame įrenginyje.</p>
+        <p class="tv-busena" id="ocr-busena" role="status"></p>
+        <div class="tv-kadrai" id="ocr-kadrai" hidden>
+          <h3 id="ocr-kadru-kiekis">Skelbimo kadrai</h3>
+          <ul id="ocr-kadru-sarasas" aria-labelledby="ocr-kadru-kiekis"></ul>
+        </div>
+        <p class="tv-bandymo-riba"><strong>Bandymo versija.</strong> Nuotraukų nuskaitymas veikia. Kainos skaičiavimą galima išbandyti su pavyzdžiu; tikrų automobilių rinkos įvertis dar neprijungtas.</p>
       <div id="ocr-fields" hidden>
         <h3>Patikrinkite nuskaitytus duomenis</h3>
         <p>Ko neįskaitėme, palikome tuščią.</p>
@@ -64,11 +75,32 @@
       </div>
       <div class="smulkus" id="gBusena" role="status"></div>
       <div class="tv-pagalba">
-      <details id="telefonu">
-        <summary>Fotografuosite telefonu? <span>QR kodas</span></summary>
-        <p class="smulkus">Nuskaitykite šį QR kodą telefonu. Puslapis atsidarys telefone, kuriame galėsite fotografuoti. Rezultatas lieka tame įrenginyje.</p>
-        <img src="telefonui.svg" width="176" height="176" alt="QR kodas puslapiui atidaryti telefone" loading="lazy">
-        <p class="smulkus"><a href="https://marijus25.github.io/svetaine/bandymai/tikra-verte-nuotrauka/">Atidaryti šį puslapį</a></p>
+      <details id="auto-foto">
+        <summary>Automobilio vaizdai <span>Nebūtina</span></summary>
+        <p>Jei skelbime yra nuotraukų, pridėkite priekį, galą ir abu šonus. Iš kelių kampų lengviau pastebėti įlenkimus, rūdis ar kitus pažeidimus. Tai padės tiksliau vertinti būklę, kai prijungsime vertinimą. Dabar šie vaizdai kainos nekeičia.</p>
+        <div class="tv-auto-laukai">
+          <div class="tv-auto-laukas" data-vaizdas="Priekis">
+            <b>Priekis</b><button type="button" disabled aria-label="Pridėti priekio nuotrauką">Pridėti</button>
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <div class="tv-auto-mini" hidden></div>
+          </div>
+          <div class="tv-auto-laukas" data-vaizdas="Kairysis šonas">
+            <b>Kairysis šonas</b><button type="button" disabled aria-label="Pridėti kairiojo šono nuotrauką">Pridėti</button>
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <div class="tv-auto-mini" hidden></div>
+          </div>
+          <div class="tv-auto-laukas" data-vaizdas="Dešinysis šonas">
+            <b>Dešinysis šonas</b><button type="button" disabled aria-label="Pridėti dešiniojo šono nuotrauką">Pridėti</button>
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <div class="tv-auto-mini" hidden></div>
+          </div>
+          <div class="tv-auto-laukas" data-vaizdas="Galas">
+            <b>Galas</b><button type="button" disabled aria-label="Pridėti galo nuotrauką">Pridėti</button>
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <div class="tv-auto-mini" hidden></div>
+          </div>
+        </div>
+        <p id="auto-foto-busena" role="status"></p>
       </details>
       <details id="bandymoTekstas">
         <summary>Įklijuoti skelbimo tekstą</summary>
@@ -105,6 +137,6 @@
   <script src="katalogas.js"></script>
   <script src="svetaine.js"></script>
   <script src="bandymo-nav.js"></script>
-  <script id="ocr-script" type="module" src="nuotrauka.mjs" data-sha384="r1ru3tcf6FhnCFR4B7pIFG+BhFF9LlFtz/P1y4pblWn3AGs9y3lBx5SKLNf4+rED"></script>
+  <script id="ocr-script" type="module" src="nuotrauka.mjs?v=kadrai" data-sha384="r1ru3tcf6FhnCFR4B7pIFG+BhFF9LlFtz/P1y4pblWn3AGs9y3lBx5SKLNf4+rED"></script>
 </body>
 </html>
