@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patikrink skelbimą — Tikra vertė</title>
+  <meta name="description" content="Kainos patikros dizaino bandymas iš nuotraukos ar ekrano kopijos.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/ https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/lit@1.0.0/4.0.0_best_int/; form-action 'none'; base-uri 'none'">
+  <meta name="author" content="Marijus Tamulynas">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="aidas.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pradzios-juosta.css">
+</head>
+<body data-puslapis="skelbimas">
+
+  <div id="virsus"></div>
+  <nav class="irankiu-kelias" aria-label="Grįžimas į pagrindinę svetainę"><a class="i-pradzia" href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>Į pradžią</span></a></nav>
+  <div id="pradzios-kelias"></div>
+  <main id="turinys">
+  <div class="puslapio-antraste">
+    <div class="wrap">
+      <div class="puslapio-kortele">
+        <span class="puslapio-ikona" aria-hidden="true"></span>
+        <h1>Patikrink kainą iš nuotraukos</h1>
+        <p class="lead">Nufotografuokite automobilio duomenis arba įkelkite ekrano kopiją.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap" style="max-width:900px;padding-bottom:72px;">
+
+    <div id="skelbimo-bandymas" class="kortele stulpelis tarpas-18" style="padding:clamp(16px,4vw,30px);">
+      <input id="gNuoroda" type="hidden">
+      <input id="bandymoPavyzdys" type="hidden">
+      <p class="smulkus"><strong>Bandymas:</strong> nuskaitymas tikras, o kainos įvertis rodomas tik išgalvotam pavyzdžiui.</p>
+      <div class="mygtukas-ir-busena" style="flex-wrap:wrap;">
+        <button type="button" class="mygtukas m-pagrindinis" id="ocr-upload" disabled>Įkelti ekrano kopiją ar nuotrauką</button>
+        <button type="button" class="mygtukas m-kontūras" id="ocr-camera" disabled>Fotografuoti</button>
+        <button type="button" class="mygtukas m-kontūras" id="ocr-demo" disabled>Išbandyti su nuotrauka</button>
+      </div>
+      <input id="ocr-file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+      <input id="ocr-capture" type="file" accept="image/*" capture="environment" hidden>
+      <p class="smulkus" id="ocr-busena" role="status">Nuotrauka apdorojama šiame įrenginyje. Į kadrą įtraukite modelį, metus, ridą ir kainą, bet ne pardavėjo kontaktus.</p>
+      <div id="ocr-fields" hidden>
+        <p>Patikrinkite nuskaitytus duomenis. Ko neįskaitėme, palikome tuščią.</p>
+        <div class="laukas" style="margin-top:12px;"><label class="etikete" for="ocr-model">Markė ir modelis</label><input id="ocr-model" type="text" maxlength="100"></div>
+        <div class="laukas" style="margin-top:12px;"><label class="etikete" for="ocr-year">Pagaminimo metai</label><input id="ocr-year" type="number" inputmode="numeric" min="1950" max="2030"></div>
+        <div class="laukas" style="margin-top:12px;"><label class="etikete" for="ocr-distance">Rida, km</label><input id="ocr-distance" type="number" inputmode="numeric" min="0" max="5000000"></div>
+        <div class="laukas" style="margin-top:12px;"><label class="etikete" for="ocr-price">Prašoma kaina, €</label><input id="ocr-price" type="number" inputmode="decimal" min="1" max="1000000" step="0.01"></div>
+        <button type="button" class="mygtukas m-pagrindinis" id="ocr-confirm" style="margin-top:14px;">Patikrinti kainą</button>
+      </div>
+      <div class="smulkus" id="gBusena" role="status"></div>
+      <details id="telefonu">
+        <summary class="smulkus" style="cursor:pointer;">Fotografuojate kompiuterio ekraną?</summary>
+        <p class="smulkus">Nuskaitykite šį QR kodą telefonu. Puslapis atsidarys telefone, kuriame galėsite fotografuoti. Rezultatas lieka tame įrenginyje.</p>
+        <img src="telefonui.svg" width="176" height="176" alt="QR kodas puslapiui atidaryti telefone" loading="lazy">
+        <p class="smulkus"><a href="https://marijus25.github.io/svetaine/bandymai/tikra-verte-nuotrauka/">Atidaryti šį puslapį</a></p>
+      </details>
+      <details id="bandymoTekstas">
+        <summary class="smulkus" style="cursor:pointer;">Įklijuoti skelbimo tekstą</summary>
+        <div class="laukas" style="margin-top:12px;">
+          <label class="etikete" for="gTekstas">Skelbimo tekstas</label>
+          <textarea id="gTekstas" style="height:120px;" maxlength="12000" placeholder="Pavadinimas, kaina ir pagrindiniai duomenys"></textarea>
+        </div>
+        <div class="laukas" style="margin-top:12px;">
+          <label class="etikete" for="gKaina">Prašoma kaina</label>
+          <div class="su-valiuta" style="max-width:260px;">
+            <input type="number" id="gKaina" min="0" step="1" inputmode="numeric" placeholder="Paimsime iš skelbimo">
+            <span class="valiuta">&euro;</span>
+          </div>
+        </div>
+        <button type="button" class="mygtukas m-kontūras" id="gMygtukas" style="margin-top:10px;">Tikrinti iš teksto</button>
+      </details>
+      <details class="smulkus">
+        <summary style="cursor:pointer;">Kiti „Tikros vertės“ įrankiai</summary>
+        <p><a href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/tikra-verte/palyginimas.html">Palyginti skelbimus</a> ·
+        <a href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/tikra-verte/paslauga.html">Įvertinti būklę</a> ·
+        <a href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/tikra-verte/mano-patikros.html">Peržiūrėti savo patikras</a></p>
+      </details>
+    </div>
+
+    <div id="skelbimoRezultatas" aria-live="polite" style="margin-top:34px;"></div>
+    
+
+  </section>
+
+  </main>
+
+  <div id="apacia"></div>
+
+  <script src="rinkos-kopija.js"></script>
+  <script src="nustatymai.js"></script>
+  <script src="saugiklis.js"></script>
+  <script src="katalogas.js"></script>
+  <script src="svetaine.js"></script>
+  <script src="bandymo-nav.js"></script>
+  <script id="ocr-script" type="module" src="nuotrauka.mjs" data-sha384="r1ru3tcf6FhnCFR4B7pIFG+BhFF9LlFtz/P1y4pblWn3AGs9y3lBx5SKLNf4+rED"></script>
+</body>
+</html>
