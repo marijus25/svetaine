@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Patikrink skelbimą — Tikra vertė</title>
-  <meta name="description" content="Kainos patikros dizaino bandymas iš nuotraukos ar ekrano kopijos.">
+  <meta name="description" content="Nuskaitykite automobilio skelbimo duomenis iš nuotraukos ar ekrano kopijos.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/ https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/lit@1.0.0/4.0.0_best_int/; form-action 'none'; base-uri 'none'">
   <meta name="author" content="Marijus Tamulynas">
@@ -12,54 +12,66 @@
   <link rel="icon" href="aidas.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pradzios-juosta.css">
+  <link rel="stylesheet" href="nuotrauka-sviesi.css">
 </head>
-<body data-puslapis="skelbimas">
+<body class="tv-nuotrauka" data-puslapis="skelbimas">
 
   <div id="virsus"></div>
   <nav class="irankiu-kelias" aria-label="Grįžimas į pagrindinę svetainę"><a class="i-pradzia" href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>Į pradžią</span></a></nav>
   <div id="pradzios-kelias"></div>
-  <main id="turinys">
-  <div class="puslapio-antraste">
-    <div class="wrap">
-      <div class="puslapio-kortele">
-        <span class="puslapio-ikona" aria-hidden="true"></span>
-        <h1>Patikrink kainą iš nuotraukos</h1>
-        <p class="lead">Nufotografuokite automobilio duomenis arba įkelkite ekrano kopiją.</p>
-      </div>
-    </div>
-  </div>
+  <main id="turinys" class="tv-shell">
+    <div class="tv-hero">
+      <section class="tv-intro" aria-labelledby="tv-pavadinimas">
+        <p class="tv-kategorija">Automobilių kainų patikra</p>
+        <h1 id="tv-pavadinimas">Kiek vertas šis automobilis?</h1>
+        <p class="tv-lead">Nufotografuokite skelbimą arba įkelkite ekrano kopiją. Iš jos nuskaitysime modelį, metus, ridą ir kainą.</p>
+        <div class="tv-nuotraukos" aria-hidden="true">
+          <img class="tv-auto-pagrindinis" src="auto-pagrindinis.webp" width="960" height="540" alt="" fetchpriority="high">
+          <img class="tv-auto-antras" src="auto-antras.webp" width="460" height="503" alt="">
+        </div>
+      </section>
 
-  <section class="wrap" style="max-width:900px;padding-bottom:72px;">
-
-    <div id="skelbimo-bandymas" class="kortele stulpelis tarpas-18" style="padding:clamp(16px,4vw,30px);">
-      <input id="gNuoroda" type="hidden">
-      <input id="bandymoPavyzdys" type="hidden">
-      <p class="smulkus"><strong>Bandymas:</strong> nuskaitymas tikras, o kainos įvertis rodomas tik išgalvotam pavyzdžiui.</p>
-      <div class="mygtukas-ir-busena" style="flex-wrap:wrap;">
-        <button type="button" class="mygtukas m-pagrindinis" id="ocr-upload" disabled>Įkelti ekrano kopiją ar nuotrauką</button>
-        <button type="button" class="mygtukas m-kontūras" id="ocr-camera" disabled>Fotografuoti</button>
-        <button type="button" class="mygtukas m-kontūras" id="ocr-demo" disabled>Išbandyti su nuotrauka</button>
-      </div>
+      <section id="skelbimo-bandymas" class="tv-kortele" aria-labelledby="tv-ikelimas">
+        <div class="tv-korteles-antraste">
+          <span class="tv-ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M8 8l4-4 4 4M12 4v11"/></svg></span>
+          <div>
+            <h2 id="tv-ikelimas">Įkelkite skelbimo nuotrauką</h2>
+            <p>Pasirinkite JPG, PNG arba WebP failą.</p>
+          </div>
+        </div>
+        <input id="gNuoroda" type="hidden">
+        <input id="bandymoPavyzdys" type="hidden">
+        <div class="tv-veiksmai">
+          <button type="button" class="tv-mygtukas tv-pagrindinis" id="ocr-upload" disabled>Pasirinkti nuotrauką</button>
+          <button type="button" class="tv-mygtukas tv-antrinis" id="ocr-camera" disabled>Fotografuoti</button>
+          <button type="button" class="tv-pavyzdys" id="ocr-demo" disabled>Išbandyti su nuotrauka</button>
+        </div>
       <input id="ocr-file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
       <input id="ocr-capture" type="file" accept="image/*" capture="environment" hidden>
-      <p class="smulkus" id="ocr-busena" role="status">Nuotrauka apdorojama šiame įrenginyje. Į kadrą įtraukite modelį, metus, ridą ir kainą, bet ne pardavėjo kontaktus.</p>
+      <p class="tv-privatumas">Nuotrauka lieka jūsų įrenginyje. Fotografuodami neįtraukite pardavėjo kontaktų.</p>
+      <p class="tv-busena" id="ocr-busena" role="status"></p>
+      <p class="tv-bandymo-riba"><strong>Bandymo versija.</strong> Nuotraukų nuskaitymas veikia. Kainos skaičiavimą galima išbandyti su pavyzdžiu; tikrų automobilių rinkos įvertis dar neprijungtas.</p>
       <div id="ocr-fields" hidden>
-        <p>Patikrinkite nuskaitytus duomenis. Ko neįskaitėme, palikome tuščią.</p>
-        <div class="laukas" style="margin-top:12px;"><label class="etikete" for="ocr-model">Markė ir modelis</label><input id="ocr-model" type="text" maxlength="100"></div>
-        <div class="laukas" style="margin-top:12px;"><label class="etikete" for="ocr-year">Pagaminimo metai</label><input id="ocr-year" type="number" inputmode="numeric" min="1950" max="2030"></div>
-        <div class="laukas" style="margin-top:12px;"><label class="etikete" for="ocr-distance">Rida, km</label><input id="ocr-distance" type="number" inputmode="numeric" min="0" max="5000000"></div>
-        <div class="laukas" style="margin-top:12px;"><label class="etikete" for="ocr-price">Prašoma kaina, €</label><input id="ocr-price" type="number" inputmode="decimal" min="1" max="1000000" step="0.01"></div>
-        <button type="button" class="mygtukas m-pagrindinis" id="ocr-confirm" style="margin-top:14px;">Patikrinti kainą</button>
+        <h3>Patikrinkite nuskaitytus duomenis</h3>
+        <p>Ko neįskaitėme, palikome tuščią.</p>
+        <div class="tv-laukai">
+        <div class="laukas"><label class="etikete" for="ocr-model">Markė ir modelis</label><input id="ocr-model" type="text" maxlength="100"></div>
+        <div class="laukas"><label class="etikete" for="ocr-year">Pagaminimo metai</label><input id="ocr-year" type="number" inputmode="numeric" min="1950" max="2030"></div>
+        <div class="laukas"><label class="etikete" for="ocr-distance">Rida, km</label><input id="ocr-distance" type="number" inputmode="numeric" min="0" max="5000000"></div>
+        <div class="laukas"><label class="etikete" for="ocr-price">Prašoma kaina, €</label><input id="ocr-price" type="number" inputmode="decimal" min="1" max="1000000" step="0.01"></div>
+        </div>
+        <button type="button" class="tv-mygtukas tv-pagrindinis" id="ocr-confirm">Patikrinti kainą</button>
       </div>
       <div class="smulkus" id="gBusena" role="status"></div>
+      <div class="tv-pagalba">
       <details id="telefonu">
-        <summary class="smulkus" style="cursor:pointer;">Fotografuojate kompiuterio ekraną?</summary>
+        <summary>Fotografuosite telefonu? <span>QR kodas</span></summary>
         <p class="smulkus">Nuskaitykite šį QR kodą telefonu. Puslapis atsidarys telefone, kuriame galėsite fotografuoti. Rezultatas lieka tame įrenginyje.</p>
         <img src="telefonui.svg" width="176" height="176" alt="QR kodas puslapiui atidaryti telefone" loading="lazy">
         <p class="smulkus"><a href="https://marijus25.github.io/svetaine/bandymai/tikra-verte-nuotrauka/">Atidaryti šį puslapį</a></p>
       </details>
       <details id="bandymoTekstas">
-        <summary class="smulkus" style="cursor:pointer;">Įklijuoti skelbimo tekstą</summary>
+        <summary>Įklijuoti skelbimo tekstą</summary>
         <div class="laukas" style="margin-top:12px;">
           <label class="etikete" for="gTekstas">Skelbimo tekstas</label>
           <textarea id="gTekstas" style="height:120px;" maxlength="12000" placeholder="Pavadinimas, kaina ir pagrindiniai duomenys"></textarea>
@@ -74,18 +86,15 @@
         <button type="button" class="mygtukas m-kontūras" id="gMygtukas" style="margin-top:10px;">Tikrinti iš teksto</button>
       </details>
       <details class="smulkus">
-        <summary style="cursor:pointer;">Kiti „Tikros vertės“ įrankiai</summary>
+        <summary>Kiti „Tikros vertės“ įrankiai</summary>
         <p><a href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/tikra-verte/palyginimas.html">Palyginti skelbimus</a> ·
         <a href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/tikra-verte/paslauga.html">Įvertinti būklę</a> ·
         <a href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/tikra-verte/mano-patikros.html">Peržiūrėti savo patikras</a></p>
       </details>
+      </div>
+      </section>
     </div>
-
-    <div id="skelbimoRezultatas" aria-live="polite" style="margin-top:34px;"></div>
-    
-
-  </section>
-
+    <div id="skelbimoRezultatas" aria-live="polite"></div>
   </main>
 
   <div id="apacia"></div>

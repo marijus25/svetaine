@@ -1,0 +1,183 @@
+/* Šviesus automobilių patikros bandymas; bendros svetainės ir poraštės neliečia. */
+body.tv-nuotrauka {
+  --tv-tekstas:#182821; --tv-pastaba:#47584f; --tv-akcentas:#245441; --tv-svelni:#eaf0e8;
+  --tv-line:#d8dfd5; --tv-balta:#fffefa; --tv-fonas:#f4f4ed;
+  background:var(--tv-fonas); color:var(--tv-tekstas);
+}
+.tv-nuotrauka .virsus { background:var(--tv-fonas); }
+.tv-nuotrauka .virsus .wrap,
+.tv-nuotrauka .irankiu-kelias {
+  width:min(100%,1344px); margin-inline:auto; padding-inline:clamp(18px,4vw,48px);
+}
+.tv-nuotrauka .virsus .wrap { padding-block:15px 11px; }
+.tv-nuotrauka .virsaus-zenklas, .tv-nuotrauka .virsus .meniu,
+.tv-nuotrauka .meniu-mobilus, .tv-nuotrauka .meniu-sarasas {
+  background:var(--tv-balta); border-color:var(--tv-line); box-shadow:none; backdrop-filter:none;
+}
+.tv-nuotrauka .virsaus-vardas,
+.tv-nuotrauka .meniu a:not(.mygtukas), .tv-nuotrauka .meniu-jungiklis,
+.tv-nuotrauka .meniu-mobilus { color:var(--tv-tekstas); }
+.tv-nuotrauka .meniu-sarasas a b, .tv-nuotrauka .meniu-sarasas a span { color:var(--tv-tekstas); }
+.tv-nuotrauka .meniu a:not(.mygtukas):hover, .tv-nuotrauka .meniu-jungiklis:hover,
+.tv-nuotrauka .meniu-jungiklis[aria-expanded="true"], .tv-nuotrauka .meniu .aktyvus,
+.tv-nuotrauka .meniu-sarasas a.aktyvus, .tv-nuotrauka .virsus .m-pagrindinis {
+  color:var(--tv-akcentas); background:var(--tv-svelni); box-shadow:none;
+}
+.tv-nuotrauka .irankiu-kelias { padding-block:9px 0; }
+.tv-nuotrauka .irankiu-kelias .i-pradzia {
+  background:none; color:var(--tv-akcentas); border:0; box-shadow:none;
+  padding-inline:0 12px; min-height:42px;
+}
+.tv-shell {
+  width:min(100%,1344px); margin-inline:auto;
+  padding:clamp(14px,2.4vw,34px) clamp(18px,4vw,48px) clamp(46px,6vw,88px);
+}
+.tv-hero {
+  display:grid; grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+  align-items:start; gap:clamp(26px,4vw,58px);
+}
+.tv-intro, .tv-kortele { min-width:0; }
+.tv-kategorija {
+  display:flex; gap:10px; align-items:center;
+  color:var(--tv-akcentas); font-size:.8rem; font-weight:750; letter-spacing:.1em;
+  text-transform:uppercase; margin:4px 0 15px;
+}
+.tv-kategorija::before { content:''; height:1px; width:24px; background:currentColor; }
+.tv-intro h1 {
+  margin:0; max-width:15ch; color:var(--tv-tekstas); font-family:Georgia,serif;
+  font-weight:500; text-transform:none; letter-spacing:-.048em; text-shadow:none;
+  font-size:clamp(45px,5.25vw,78px); line-height:.99;
+}
+.tv-lead {
+  color:var(--tv-pastaba); max-width:45ch; margin:17px 0 23px;
+  font-size:clamp(1rem,1.4vw,1.16rem); line-height:1.55;
+}
+.tv-nuotraukos {
+  display:grid; grid-template-columns:minmax(0,2.7fr) minmax(0,1fr); gap:8px;
+  height:clamp(230px,27vw,350px);
+}
+.tv-nuotraukos img { width:100%;height:100%;object-fit:cover;min-width:0;min-height:0; }
+.tv-auto-pagrindinis { border-radius:20px 6px 6px 20px; object-position:57% center; background:#d6d8c6; }
+.tv-auto-antras { border-radius:6px 20px 20px 6px; object-position:18% center; background:#e4ddcb; }
+.tv-kortele {
+  background:var(--tv-balta); border:1px solid var(--tv-line); border-radius:24px;
+  padding:clamp(21px,2.7vw,37px);
+  box-shadow:0 16px 38px #1c372710;
+  color:var(--tv-tekstas);
+}
+.tv-korteles-antraste { display:flex; align-items:flex-start; gap:13px; margin-bottom:22px; }
+.tv-ikona {
+  display:grid; place-items:center; flex:0 0 46px; height:46px;
+  border-radius:13px; background:var(--tv-svelni); color:var(--tv-akcentas);
+}
+.tv-ikona svg { width:24px; height:24px; }
+.tv-korteles-antraste h2, #ocr-fields h3 {
+  color:var(--tv-tekstas); font-size:clamp(1.25rem,2vw,1.75rem); line-height:1.12;
+  margin:0; font-weight:720; letter-spacing:-.035em; text-shadow:none; text-transform:none;
+}
+.tv-korteles-antraste p, .tv-privatumas, .tv-bandymo-riba,
+.tv-busena, #ocr-fields p {
+  color:var(--tv-pastaba); font-size:.94rem; line-height:1.52;
+}
+.tv-korteles-antraste p { margin:6px 0 0; }
+.tv-mygtukas {
+  display:inline-flex; align-items:center; justify-content:center; text-align:center;
+  min-height:48px; border-radius:11px; padding:9px 16px; border:1px solid transparent;
+  cursor:pointer; font:700 1rem/1.3 system-ui,sans-serif;
+}
+.tv-pagrindinis { color:#fff; background:var(--tv-akcentas); }
+.tv-pagrindinis:hover:not(:disabled) { background:#173d2d; }
+.tv-antrinis { color:var(--tv-akcentas); background:var(--tv-svelni); border-color:var(--tv-line); }
+.tv-antrinis:hover:not(:disabled) { background:#dce7dc; }
+.tv-veiksmai { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+.tv-veiksmai #ocr-camera { display:none; }
+.tv-veiksmai #ocr-upload { width:100%; }
+.tv-pavyzdys {
+  display:block; justify-self:start; background:none; border:0; color:var(--tv-akcentas);
+  padding:7px 0; min-height:36px; cursor:pointer; font:700 .94rem/1.2 system-ui,sans-serif;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.tv-mygtukas:disabled, .tv-pavyzdys:disabled { opacity:.63; cursor:wait; }
+.tv-nuotrauka :is(.tv-shell button,.tv-shell summary,.tv-shell a,.virsus button,.virsus a,.i-pradzia):focus-visible {
+  outline:3px solid #197752; outline-offset:3px;
+}
+.tv-privatumas { margin:4px 0 15px; }
+.tv-busena:empty, .tv-kortele #gBusena:empty { display:none; }
+.tv-busena:not(:empty) { margin:0 0 15px; font-weight:650; }
+.tv-bandymo-riba {
+  background:#eeefe6; border-radius:10px; padding:11px 13px;
+  margin:0; font-size:.875rem; line-height:1.5;
+}
+.tv-bandymo-riba strong { color:var(--tv-tekstas); }
+.tv-pagalba { margin-top:17px; }
+.tv-pagalba details { border-top:1px solid var(--tv-line); margin:0; }
+.tv-pagalba summary {
+  list-style:none; position:relative; cursor:pointer; color:var(--tv-akcentas);
+  font-size:.94rem; font-weight:650; line-height:1.4; padding:12px 26px 12px 0;
+}
+.tv-pagalba summary::-webkit-details-marker { display:none; }
+.tv-pagalba summary::after { content:'+'; position:absolute; right:3px; font-size:1.15rem; line-height:1.1; }
+.tv-pagalba details[open] > summary::after { content:'−'; }
+.tv-pagalba summary span {
+  display:inline-block; margin-left:6px; padding:2px 6px; border-radius:4px;
+  background:var(--tv-svelni); color:var(--tv-akcentas); font-size:.78rem;
+}
+.tv-pagalba details p, .tv-kortele #gBusena { color:var(--tv-pastaba); font-size:.9rem; }
+.tv-pagalba details[open] { padding-bottom:12px; }
+.tv-pagalba a { color:var(--tv-akcentas); text-decoration:underline; }
+.tv-pagalba img { display:block; margin:10px 0; }
+#ocr-fields {
+  border-top:1px solid var(--tv-line); padding-top:20px; margin-top:20px;
+}
+#ocr-fields h3 { font-size:1.15rem; }
+#ocr-fields p { margin:6px 0 13px; }
+.tv-laukai { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.tv-laukai .laukas { min-width:0; }
+#ocr-confirm { margin-top:15px; width:100%; }
+.tv-shell :is(.etikete,.antraste-maza) { color:var(--tv-akcentas); font-size:.81rem; letter-spacing:.035em; }
+.tv-shell :is(.laukas input,.laukas textarea) {
+  color:var(--tv-tekstas); background:#fff; border-color:#aab8ac;
+  min-height:46px; border-radius:8px;
+}
+.tv-shell .laukas :is(input,textarea)::placeholder { color:#5c685f; }
+.tv-shell .laukas :is(input,textarea):focus { border-color:#197752; box-shadow:0 0 0 2px #19775255; }
+.tv-shell .m-kontūras {
+  color:var(--tv-akcentas); background:var(--tv-svelni); border-color:var(--tv-line); box-shadow:none;
+}
+.tv-shell .m-kontūras:hover { background:#dce7dc; }
+.tv-shell .valiuta { color:var(--tv-akcentas); }
+.tv-shell #skelbimoRezultatas:not(:empty) {
+  --rasalas:#182821;--rasalas-2:#47584f;--prislopintas:#47584f;
+  --plokste:#f8faf5;--linija:#d8dfd5;--linija-2:#d8dfd5;--zenklas:#245441;--zydra:#245441;
+  --pavojus:#983b27;--silpnas:#5c675c;--gerai:#245441;--sviesa:36,84,65;
+  margin-top:30px; background:var(--tv-balta); color:var(--tv-tekstas); border-color:var(--tv-line);
+  box-shadow:0 16px 38px #1c372710; backdrop-filter:none;
+}
+.tv-shell #skelbimoRezultatas :is(.verdiktas,.patarimas,.skelbimo-laukas) {
+  background:var(--tv-svelni); border-color:var(--tv-line); color:var(--tv-tekstas);
+}
+.tv-shell #skelbimoRezultatas :is(h2,h3,b,.skaicius) {color:var(--tv-tekstas);text-shadow:none;}
+.tv-shell #skelbimoRezultatas .verdiktas {padding:clamp(16px,4vw,34px)!important;}
+.tv-shell #skelbimoRezultatas .verdiktas h2 {font-size:clamp(1.35rem,3vw,2.125rem)!important;}
+.tv-shell #skelbimoRezultatas .skaicius {max-width:100%;overflow-wrap:anywhere;}
+@media (pointer:coarse) {
+  .tv-veiksmai { grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); }
+  .tv-veiksmai #ocr-camera { display:inline-flex; }
+  .tv-pavyzdys { grid-column:1/-1; }
+}
+@media (max-width:900px) {
+  .tv-nuotrauka .virsus .meniu { border-color:var(--tv-line); }
+  .tv-hero { grid-template-columns:minmax(0,1fr); gap:23px; }
+  .tv-intro h1 { font-size:clamp(39px,8.2vw,68px); }
+  .tv-nuotraukos { height:clamp(155px,35vw,270px); }
+  .tv-lead { margin:13px 0 16px; }
+}
+@media (max-width:390px) {
+  .tv-mygtukas { padding-inline:9px; font-size:.91rem; }
+  .tv-korteles-antraste { gap:10px; }
+  .tv-ikona { flex-basis:36px; height:36px; }
+  .tv-ikona svg { width:20px; height:20px; }
+}
+@media (max-width:340px) {
+  .tv-veiksmai, .tv-laukai { grid-template-columns:minmax(0,1fr); }
+}
