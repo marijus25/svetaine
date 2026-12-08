@@ -12,7 +12,7 @@
   <link rel="icon" href="aidas.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pradzios-juosta.css">
-  <link rel="stylesheet" href="nuotrauka-sviesi.css?v=kadrai">
+  <link rel="stylesheet" href="nuotrauka-sviesi.css?v=apziura">
 </head>
 <body class="tv-nuotrauka" data-puslapis="skelbimas">
 
@@ -24,7 +24,7 @@
       <section class="tv-intro" aria-labelledby="tv-pavadinimas">
         <p class="tv-kategorija">Automobilių kainų patikra</p>
         <h1 id="tv-pavadinimas">Kiek vertas šis automobilis?</h1>
-        <p class="tv-lead">Nufotografuokite skelbimą arba įkelkite ekrano kopiją. Iš kelių kadrų surinksime modelį, metus, ridą ir kainą.</p>
+        <p class="tv-lead">Nufotografuokite skelbimą arba įkelkite ekrano kopiją. Iš kelių kadrų surinksime modelį, metus, ridą ir kainą. Automobilio išorės nuotraukas galėsite pridėti atskirai.</p>
         <div class="tv-nuotraukos" aria-hidden="true">
           <img class="tv-auto-pagrindinis" src="auto-pagrindinis.webp" width="960" height="540" alt="" fetchpriority="high">
           <img class="tv-auto-antras" src="auto-antras.webp" width="460" height="503" alt="">
@@ -35,7 +35,7 @@
         <div class="tv-korteles-antraste">
           <span class="tv-ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M8 8l4-4 4 4M12 4v11"/></svg></span>
           <div>
-            <h2 id="tv-ikelimas">Įkelkite skelbimo nuotrauką</h2>
+            <h2 id="tv-ikelimas">1. Skelbimo duomenys</h2>
             <p>Pradėkite nuo skelbimo antraštės ir kainos.</p>
           </div>
         </div>
@@ -55,7 +55,7 @@
         </div>
         <input id="ocr-file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" multiple hidden>
         <input id="ocr-capture" type="file" accept="image/*" capture="environment" hidden>
-        <p class="tv-privatumas">Jei duomenys netelpa ekrane, slinkite tuo pačiu skelbimu ir pridėkite daugiau kadrų. Įtraukite modelį, metus, ridą ir kainą, bet ne pardavėjo kontaktus. Nuotraukos lieka šiame įrenginyje.</p>
+        <p class="tv-privatumas">Jei duomenys netelpa ekrane, slinkite tuo pačiu skelbimu ir pridėkite daugiau kadrų. Paimame tik keturis laukus: modelį, metus, ridą ir skelbimo kainą. Reklamų ir pardavėjo kontaktų nereikia. Nuotraukos niekur nesiunčiamos.</p>
         <p class="tv-busena" id="ocr-busena" role="status"></p>
         <div class="tv-kadrai" id="ocr-kadrai" hidden>
           <h3 id="ocr-kadru-kiekis">Skelbimo kadrai</h3>
@@ -71,37 +71,58 @@
         <div class="laukas"><label class="etikete" for="ocr-distance">Rida, km</label><input id="ocr-distance" type="number" inputmode="numeric" min="0" max="5000000"></div>
         <div class="laukas"><label class="etikete" for="ocr-price">Prašoma kaina, €</label><input id="ocr-price" type="number" inputmode="decimal" min="1" max="1000000" step="0.01"></div>
         </div>
-        <button type="button" class="tv-mygtukas tv-pagrindinis" id="ocr-confirm">Patikrinti kainą</button>
       </div>
-      <div class="smulkus" id="gBusena" role="status"></div>
-      <div class="tv-pagalba">
-      <details id="auto-foto">
-        <summary>Automobilio vaizdai <span>Nebūtina</span></summary>
-        <p>Jei skelbime yra nuotraukų, pridėkite priekį, galą ir abu šonus. Iš kelių kampų lengviau pastebėti įlenkimus, rūdis ar kitus pažeidimus. Tai padės tiksliau vertinti būklę, kai prijungsime vertinimą. Dabar šie vaizdai kainos nekeičia.</p>
+      <section id="auto-foto" aria-labelledby="auto-foto-title" hidden>
+        <h3 id="auto-foto-title">2. Automobilio išorė <span>Nebūtina</span></h3>
+        <p>Nufotografuokite automobilį arba įkelkite jo vaizdus iš skelbimo. Iš kelių kampų lengviau įžiūrėti įlenkimus, rūdis ar kitus pažeidimus.</p>
+        <p>Bandomasis atpažinimas atskiria automobilį nuo fono. Jei nuotraukoje keli automobiliai ar užrašas dengia kėbulą, rinkitės švaresnį kadrą. Defektai ir jų įtaka kainai automatiškai dar nevertinami.</p>
         <div class="tv-auto-laukai">
           <div class="tv-auto-laukas" data-vaizdas="Priekis">
-            <b>Priekis</b><button type="button" disabled aria-label="Pridėti priekio nuotrauką">Pridėti</button>
-            <input type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <b>Priekis</b>
+            <div class="tv-auto-valdikliai">
+              <button type="button" data-pasirinkti="file" disabled aria-label="Įkelti priekio nuotrauką">Įkelti</button>
+              <button type="button" data-pasirinkti="camera" disabled aria-label="Fotografuoti: Priekis">Fotografuoti</button>
+            </div>
+            <input data-pasirinkti="file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <input data-pasirinkti="camera" type="file" accept="image/*" capture="environment" hidden>
             <div class="tv-auto-mini" hidden></div>
           </div>
           <div class="tv-auto-laukas" data-vaizdas="Kairysis šonas">
-            <b>Kairysis šonas</b><button type="button" disabled aria-label="Pridėti kairiojo šono nuotrauką">Pridėti</button>
-            <input type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <b>Kairysis šonas</b>
+            <div class="tv-auto-valdikliai">
+              <button type="button" data-pasirinkti="file" disabled aria-label="Įkelti kairiojo šono nuotrauką">Įkelti</button>
+              <button type="button" data-pasirinkti="camera" disabled aria-label="Fotografuoti: Kairysis šonas">Fotografuoti</button>
+            </div>
+            <input data-pasirinkti="file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <input data-pasirinkti="camera" type="file" accept="image/*" capture="environment" hidden>
             <div class="tv-auto-mini" hidden></div>
           </div>
           <div class="tv-auto-laukas" data-vaizdas="Dešinysis šonas">
-            <b>Dešinysis šonas</b><button type="button" disabled aria-label="Pridėti dešiniojo šono nuotrauką">Pridėti</button>
-            <input type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <b>Dešinysis šonas</b>
+            <div class="tv-auto-valdikliai">
+              <button type="button" data-pasirinkti="file" disabled aria-label="Įkelti dešiniojo šono nuotrauką">Įkelti</button>
+              <button type="button" data-pasirinkti="camera" disabled aria-label="Fotografuoti: Dešinysis šonas">Fotografuoti</button>
+            </div>
+            <input data-pasirinkti="file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <input data-pasirinkti="camera" type="file" accept="image/*" capture="environment" hidden>
             <div class="tv-auto-mini" hidden></div>
           </div>
           <div class="tv-auto-laukas" data-vaizdas="Galas">
-            <b>Galas</b><button type="button" disabled aria-label="Pridėti galo nuotrauką">Pridėti</button>
-            <input type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <b>Galas</b>
+            <div class="tv-auto-valdikliai">
+              <button type="button" data-pasirinkti="file" disabled aria-label="Įkelti galo nuotrauką">Įkelti</button>
+              <button type="button" data-pasirinkti="camera" disabled aria-label="Fotografuoti: Galas">Fotografuoti</button>
+            </div>
+            <input data-pasirinkti="file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif" hidden>
+            <input data-pasirinkti="camera" type="file" accept="image/*" capture="environment" hidden>
             <div class="tv-auto-mini" hidden></div>
           </div>
         </div>
         <p id="auto-foto-busena" role="status"></p>
-      </details>
+        <button type="button" class="tv-mygtukas tv-pagrindinis" id="ocr-confirm">Tęsti į kainos patikrą</button>
+      </section>
+      <div class="smulkus" id="gBusena" role="status"></div>
+      <div class="tv-pagalba">
       <details id="bandymoTekstas">
         <summary>Įklijuoti skelbimo tekstą</summary>
         <div class="laukas" style="margin-top:12px;">
@@ -137,6 +158,6 @@
   <script src="katalogas.js"></script>
   <script src="svetaine.js"></script>
   <script src="bandymo-nav.js"></script>
-  <script id="ocr-script" type="module" src="nuotrauka.mjs?v=kadrai" data-sha384="r1ru3tcf6FhnCFR4B7pIFG+BhFF9LlFtz/P1y4pblWn3AGs9y3lBx5SKLNf4+rED"></script>
+  <script id="ocr-script" type="module" src="nuotrauka.mjs?v=apziura-final" data-sha384="r1ru3tcf6FhnCFR4B7pIFG+BhFF9LlFtz/P1y4pblWn3AGs9y3lBx5SKLNf4+rED"></script>
 </body>
 </html>

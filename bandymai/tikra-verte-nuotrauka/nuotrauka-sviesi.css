@@ -225,3 +225,19 @@ body.tv-nuotrauka {
 }
 .tv-kadrai li img { width:42px; height:32px; object-fit:cover; border-radius:4px; flex:none; }
 .tv-kadrai li span { flex:1; }
+
+#auto-foto { margin:19px 0 0; padding:16px 0 0; border-top:1px solid var(--tv-line); }
+#auto-foto h3 { font-size:1.04rem; margin:0 0 6px; color:var(--tv-tekstas); }
+#auto-foto h3 span { color:var(--tv-pastaba); margin-left:.45rem; font-size:.84rem; font-weight:500; }
+#auto-foto p { color:var(--tv-pastaba); font-size:.9rem; margin:0 0 10px; }
+#auto-foto-busena:not(:empty) { margin-top:10px; }
+#auto-foto-busena:empty { display:none; }
+#auto-foto .tv-auto-mini img { object-fit:contain; height:95px; background:#fffdf9; }
+.tv-auto-valdikliai { display:flex; flex-wrap:wrap; gap:0 8px; }
+.tv-auto-laukas .tv-auto-valdikliai button { min-height:40px; padding:0 4px; }
+.tv-auto-valdikliai [data-pasirinkti="camera"] { display:none; }
+@media (pointer:coarse) {
+  .tv-auto-valdikliai [data-pasirinkti="camera"] { display:inline-block; }
+}
+#auto-foto #ocr-confirm { width:100%; margin-top:15px; }
+#ocr-kadru-sarasas li:not(:has(img)) { grid-template-columns:minmax(0,1fr) auto; }

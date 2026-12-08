@@ -1,4 +1,4 @@
-import {fieldsFor, combineFields} from "./ocr-fields.mjs?v=kadrai";
+import {fieldsFor, combineFields} from "./ocr-fields.mjs?v=apziura";
 
 const $ = id => document.getElementById(id);
 const status = $("ocr-busena"), host = $("ocr-fields"), zone = $("skelbimo-bandymas");
@@ -9,7 +9,8 @@ const fieldNames = {name:"modelis",year:"metai",distance:"rida",price:"kaina"};
 const CDN = "https://cdn.jsdelivr.net/npm/";
 const MAX = 8, maxBytes = 12 * 1024 * 1024;
 const supported = /^image\/(?:png|jpeg|webp|bmp|gif|x-ms-bmp)$/;
-const selected = [];
+const selected = [], exterior = $("auto-foto"), resets = [];
+let photoBusy = false;
 let busy = false, number = 0, library, worker, workerIdle, progressLabel = "";
 
 function ocrLibrary() {
@@ -60,27 +61,18 @@ async function imageCanvas(blob, limit) {
     return canvas;
   } finally { URL.revokeObjectURL(url); }
 }
-async function thumbnail(canvas, limit = 320) {
-  const scale = Math.min(1,limit/Math.max(canvas.width,canvas.height));
-  const small = document.createElement("canvas");
-  small.width = Math.max(1,Math.round(canvas.width * scale));
-  small.height = Math.max(1,Math.round(canvas.height * scale));
-  small.getContext("2d").drawImage(canvas,0,0,small.width,small.height);
-  const blob = await new Promise(resolve => small.toBlob(resolve,"image/jpeg",.76));
-  small.width=small.height=1;
-  return blob ? URL.createObjectURL(blob) : null;
-}
 function clearResult() {
   $("skelbimoRezultatas").replaceChildren();
   $("gBusena").textContent = "";
 }
 function syncControls() {
-  for (const b of [camera, upload]) b.disabled = busy || selected.length >= MAX;
-  demo.disabled = busy;
+  for (const b of [camera, upload]) b.disabled = busy || photoBusy || selected.length >= MAX;
+  demo.disabled = busy || photoBusy;
   demo.hidden = selected.length !== 0;
-  confirm.disabled = busy;
+  confirm.disabled = busy || photoBusy;
   for (const i of Object.values(fields)) i.disabled = busy;
-  for (const b of list.querySelectorAll("button")) b.disabled = busy;
+  for (const b of list.querySelectorAll("button")) b.disabled = busy || photoBusy;
+  for (const b of exterior.querySelectorAll("button[data-pasirinkti]")) b.disabled = busy || photoBusy;
   camera.textContent = selected.length ? "Fotografuoti dar vieną kadrą" : "Fotografuoti skelbimą";
   upload.textContent = selected.length ? "Pridėti nuotraukų ar ekrano kopijų" : "Įkelti nuotraukas ar ekrano kopijas";
 }
@@ -97,22 +89,17 @@ function render(note = "") {
     const drop = document.createElement("button"); drop.type = "button"; drop.textContent = "Pašalinti";
     drop.setAttribute("aria-label","Pašalinti skelbimo kadrą " + shot.id);
     drop.addEventListener("click",() => {
-      if (busy) return;
+      if (busy || photoBusy) return;
       selected.splice(selected.indexOf(shot),1);
-      if (shot.preview) URL.revokeObjectURL(shot.preview);
-      if (!selected.length) number = 0;
+      if (!selected.length) { number = 0; resets.forEach(reset => reset()); $("auto-foto-busena").textContent=""; }
       clearResult(); render("Kadras pašalintas.");
       const next = list.querySelector("button");
       (next || (getComputedStyle(camera).display === "none" ? upload : camera)).focus();
     });
-    if (shot.preview) {
-      const im = document.createElement("img"); im.src=shot.preview; im.alt="";
-      li.append(im);
-    }
     li.append(caption,drop); list.append(li);
   }
   for (const [k,i] of Object.entries(fields)) i.value = values[k] ?? "";
-  host.hidden = !selected.length;
+  host.hidden = exterior.hidden = !selected.length;
   const mismatches = conflicts.map(k => fieldNames[k]).join(", ");
   status.textContent = [
     note,
@@ -123,7 +110,7 @@ function render(note = "") {
   syncControls();
 }
 async function addFrames(sources) {
-  if (busy || !sources.length) return;
+  if (busy || photoBusy || !sources.length) return;
   const allowed = sources.slice(0,MAX-selected.length);
   if (!allowed.length) return;
   let unreadable=0, failed=0, engineUnavailable = false;
@@ -139,19 +126,18 @@ async function addFrames(sources) {
       let canvas;
       try { canvas = await imageCanvas(await source(),1800); }
       catch { failed++; continue; }
-      let parsed, preview;
+      let parsed;
       try {
         const w = await getWorker();
         const result = await w.recognize(canvas);
         parsed = fieldsFor(result.data.text);
-        preview = await thumbnail(canvas,140).catch(() => null);
       } catch {
         endWorker();
         engineUnavailable = true;
         break;
       } finally { canvas.width = canvas.height = 1; }
       if (!Object.values(parsed).some(v => v !== null && v !== "")) unreadable++;
-      selected.push({id:++number,fields:parsed,preview});
+      selected.push({id:++number,fields:parsed});
     }
   } finally {
     busy = false; zone.removeAttribute("aria-busy");
@@ -182,7 +168,7 @@ demo.addEventListener("click",() => {
   }));
 });
 confirm.addEventListener("click",() => {
-  if (busy || !selected.length) return;
+  if (busy || photoBusy || !selected.length) return;
   for (const i of Object.values(fields)) {
     if (!i.value.trim() || !i.checkValidity()) { status.textContent="Patikrinkite pažymėtą lauką."; i.focus(); return; }
   }
@@ -196,46 +182,62 @@ confirm.addEventListener("click",() => {
   if (result.childNodes.length) { result.tabIndex=-1; result.focus({preventScroll:true}); }
 });
 
-// Exterior views are private visual attachments only. They are never OCR inputs or price signals.
+// The local cutout never becomes a listing OCR input or a price signal.
 for (const cell of document.querySelectorAll("[data-vaizdas]")) {
-  const button = cell.querySelector("button"), input = cell.querySelector("input");
+  const buttons = [...cell.querySelectorAll("button[data-pasirinkti]")];
   const mini = cell.querySelector(".tv-auto-mini"), label = cell.dataset.vaizdas;
   const notice = $("auto-foto-busena");
-  const initialLabel = button.getAttribute("aria-label");
+  const uploadLabel = buttons[0].getAttribute("aria-label");
   let preview;
-  button.addEventListener("click",() => input.click());
-  input.addEventListener("change",async () => {
-    const file = input.files[0]; input.value = "";
-    if (!file) return;
-    button.disabled = true;
-    const existingDrop = mini.querySelector("button");
-    if (existingDrop) existingDrop.disabled = true;
-    try {
-      const canvas = await imageCanvas(file,320);
-      const next = await thumbnail(canvas);
-      canvas.width = canvas.height = 1;
-      if (!next) throw Error("Nuotraukos nepavyko paruošti.");
-      if (preview) URL.revokeObjectURL(preview);
-      preview=next;
-      const im = document.createElement("img"); im.src=preview; im.alt=label;
-      const remove = document.createElement("button");
-      remove.type="button"; remove.textContent="Pašalinti";
-      remove.setAttribute("aria-label","Pašalinti vaizdą: " + label);
-      remove.addEventListener("click",() => {
-        URL.revokeObjectURL(preview); preview = null;
-        mini.replaceChildren(); mini.hidden = true;
-        button.textContent = "Pridėti"; button.setAttribute("aria-label",initialLabel);
-        notice.textContent = "Vaizdas pašalintas: " + label + ".";
-        button.focus();
-      });
-      mini.replaceChildren(im,remove); mini.hidden = false;
-      button.textContent = "Keisti"; button.setAttribute("aria-label","Keisti vaizdą: " + label);
-      notice.textContent = "Pridėtas vaizdas: " + label + ".";
-    } catch {
-      notice.textContent = "Vaizdo nepavyko atidaryti. Tinka JPG, PNG arba WebP iki 12 MB.";
-      if (existingDrop) existingDrop.disabled = false;
-    } finally { button.disabled = false; }
-  });
-  button.disabled = false;
+  function reset() {
+    if (preview) URL.revokeObjectURL(preview);
+    preview = null;
+    mini.replaceChildren(); mini.hidden = true;
+    buttons[0].textContent = "Įkelti"; buttons[0].setAttribute("aria-label",uploadLabel);
+  }
+  resets.push(reset);
+  for (const button of buttons) {
+    const input=cell.querySelector(`input[data-pasirinkti="${button.dataset.pasirinkti}"]`);
+    button.addEventListener("click",() => input.click());
+    input.addEventListener("change",async () => {
+      const file = input.files[0]; input.value = "";
+      if (!file || busy || photoBusy || !selected.length) return;
+      photoBusy = true; syncControls();
+      const existingDrop = mini.querySelector("button");
+      if (existingDrop) existingDrop.disabled = true;
+      notice.textContent = "Atskiriamas automobilis nuo fono: " + label.toLocaleLowerCase("lt") + ". Pirmą kartą gali užtrukti.";
+      let canvas;
+      try {
+        try {canvas=await imageCanvas(file,1280);}
+        catch (err) {notice.textContent=err.message; return;}
+        // Let the status paint before the on-device model works.
+        await new Promise(resolve => setTimeout(resolve,35));
+        const {isolateCar} = await import("./auto-vaizdas.mjs?v=4");
+        const out = await isolateCar(canvas);
+        if (out.status !== "ok") {
+          notice.textContent = out.status === "ambiguous"
+            ? "Matosi keli galimi automobiliai. Įkelkite vieno automobilio nuotrauką."
+            : "Automobilio aiškiai neatpažinome. Įkelkite stambesnę ir ryškesnę nuotrauką.";
+          return;
+        }
+        reset(); preview=URL.createObjectURL(out.blob);
+        const im=document.createElement("img"); im.src=preview; im.alt=label + ": išskirtas automobilis";
+        const remove=document.createElement("button"); remove.type="button"; remove.textContent="Pašalinti";
+        remove.setAttribute("aria-label","Pašalinti vaizdą: " + label);
+        remove.addEventListener("click",() => {
+          reset(); notice.textContent = "Vaizdas pašalintas: " + label + "."; buttons[0].focus();
+        });
+        mini.replaceChildren(im,remove); mini.hidden = false;
+        buttons[0].textContent = "Keisti"; buttons[0].setAttribute("aria-label","Keisti vaizdą: " + label);
+        notice.textContent = "Automobilis atskirtas nuo fono: " + label.toLocaleLowerCase("lt") + ".";
+      } catch {
+        notice.textContent = "Automobilio atpažinimo nepavyko paleisti. Bandykite dar kartą arba tęskite be išorės nuotraukų.";
+      } finally {
+        if (canvas) canvas.width=canvas.height=1;
+        if (existingDrop) existingDrop.disabled = false;
+        photoBusy = false; syncControls();
+      }
+    });
+  }
 }
 syncControls();
