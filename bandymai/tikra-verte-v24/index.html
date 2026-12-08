@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patikrink skelbimą — Tikra vertė</title>
+  <meta name="description" content="Bandomasis skelbimo kainos patikros kelias su pavyzdžiu.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="author" content="Marijus Tamulynas">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="aidas.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pradzios-juosta.css">
+</head>
+<body data-puslapis="skelbimas">
+
+  <div id="virsus"></div>
+  <nav class="irankiu-kelias" aria-label="Grįžimas į pagrindinę svetainę"><a class="i-pradzia" href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>Į pradžią</span></a></nav>
+  <div id="pradzios-kelias"></div>
+  <main id="turinys">
+  <div class="puslapio-antraste">
+    <div class="wrap">
+      <div class="puslapio-kortele">
+        <span class="puslapio-ikona" aria-hidden="true"></span>
+        <h1>Patikrink skelbimą</h1>
+        <p class="lead">Sužinokite, kuo pagrįstas orientacinis kainos įvertis.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap" style="max-width:900px;padding-bottom:72px;">
+
+    <div id="skelbimo-bandymas" class="kortele stulpelis tarpas-18" style="padding:clamp(16px,4vw,30px);">
+      <div class="laukas" id="gNuorodosEile">
+        <label class="etikete" for="gNuoroda">Įklijuokite skelbimo nuorodą</label>
+        <input type="url" id="gNuoroda" inputmode="url" placeholder="https://…" aria-describedby="bandymoPaaiskinimas" autocomplete="off" maxlength="2048">
+        <div class="smulkus" id="bandymoPaaiskinimas">Dizaino bandymas. Veikia su sukurtu pavyzdžiu; tikrų rinkos duomenų čia nėra.</div>
+      </div>
+      <div class="mygtukas-ir-busena" style="flex-wrap:wrap;">
+        <button type="button" class="mygtukas m-pagrindinis" id="gMygtukas">Patikrinti kainą</button>
+        <button type="button" class="mygtukas m-kontūras" id="bandymoPavyzdys">Naudoti pavyzdį</button>
+      </div>
+      <div class="smulkus" id="gBusena" role="status"></div>
+      <details id="bandymoTekstas">
+        <summary class="smulkus" style="cursor:pointer;">Įklijuoti skelbimo tekstą</summary>
+        <div class="laukas" style="margin-top:12px;">
+          <label class="etikete" for="gTekstas">Skelbimo tekstas</label>
+          <textarea id="gTekstas" style="height:120px;" maxlength="12000" placeholder="Pavadinimas, kaina ir pagrindiniai duomenys"></textarea>
+        </div>
+        <div class="laukas" style="margin-top:12px;">
+          <label class="etikete" for="gKaina">Prašoma kaina</label>
+          <div class="su-valiuta" style="max-width:260px;">
+            <input type="number" id="gKaina" min="0" step="1" inputmode="numeric" placeholder="Paimsime iš skelbimo">
+            <span class="valiuta">&euro;</span>
+          </div>
+        </div>
+      </details>
+      <details class="smulkus">
+        <summary style="cursor:pointer;">Kiti „Tikros vertės“ įrankiai</summary>
+        <p><a href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/tikra-verte/palyginimas.html">Palyginti skelbimus</a> ·
+        <a href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/tikra-verte/paslauga.html">Įvertinti būklę</a> ·
+        <a href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/tikra-verte/mano-patikros.html">Peržiūrėti savo patikras</a></p>
+      </details>
+    </div>
+
+    <div id="skelbimoRezultatas" aria-live="polite" style="margin-top:34px;"></div>
+    
+
+  </section>
+
+  </main>
+
+  <div id="apacia"></div>
+
+  <script src="rinkos-kopija.js"></script>
+  <script src="nustatymai.js"></script>
+  <script src="saugiklis.js"></script>
+  <script src="katalogas.js"></script>
+  <script src="svetaine.js"></script>
+  <script src="bandymo-nav.js"></script>
+</body>
+</html>
