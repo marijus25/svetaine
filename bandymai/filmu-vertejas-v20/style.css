@@ -1,0 +1,20 @@
+
+:root{color-scheme:light;--green:#12392f;--paper:#f0f3eb;--ink:#193829;--muted:#4e6258;--line:#d6dfd0;--accent:#d7ee9b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+header{background:#102e27;color:white}header>div,main,footer{max-width:1070px;margin:auto;padding:18px 24px}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:8px;font-weight:770;font-size:1.13rem}.brand img{width:37px;height:37px;object-fit:contain;flex:0 0 37px}.brand-name{line-height:1.15}.brand .brand-by{display:block;color:#b4cfad;font-weight:450;margin-left:.55em;font-size:.88rem}.pill,.eyebrow{font-size:.82rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase}.pill{border:1px solid #79988a;border-radius:20px;padding:5px 10px}.hero{background:var(--green);color:white;margin-block:15px 24px;border-radius:21px;padding:clamp(23px,5vw,47px);overflow:hidden;position:relative}.hero h1{font-size:clamp(2.42rem,6.6vw,4.75rem);letter-spacing:-.06em;line-height:.98;margin:.3em 0;max-width:680px}.hero h1 span{color:var(--accent)}.hero p{color:#e2eee2;max-width:570px;margin-bottom:0}.hero .eyebrow{color:var(--accent)}.wave{position:absolute;right:4%;bottom:18%;width:17%;opacity:.23;pointer-events:none}
+.grid{display:grid;grid-template-columns:1.24fr 1fr;gap:18px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(17px,3vw,27px);min-width:0}h2{font-size:1.44rem;margin:.13em 0 .36em;line-height:1.18}p{margin:.5em 0 1em}.muted,small{color:var(--muted)}small{font-size:.89rem;display:block}.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.row button{flex:0 1 auto}button{font:inherit;font-weight:650;border:1px solid var(--line);background:#f5f8ee;border-radius:10px;padding:9px 13px;color:var(--ink);cursor:pointer}button.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.52;cursor:not-allowed}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #5b825c;outline-offset:3px}label{display:block;font-weight:680;margin:13px 0 4px}textarea,select,input{font:inherit;width:100%;border:1px solid #acbbae;border-radius:10px;padding:9px 10px;background:white;color:var(--ink)}textarea{min-height:84px;resize:vertical}.output{padding:13px;background:#eff5e5;border-radius:10px;margin-top:8px;font-size:1.12rem;overflow-wrap:anywhere;white-space:pre-wrap;min-height:54px}.status:not(:empty){border-left:3px solid #74a17a;padding-left:9px}.consent{font-weight:450;display:flex;align-items:flex-start;gap:7px}.consent input{width:auto;margin-top:6px;flex-shrink:0}footer{color:var(--muted);font-size:.91rem}a{color:inherit}.owner{max-width:650px}[hidden]{display:none!important}@media(max-width:730px){.grid{grid-template-columns:1fr}header>div,main,footer{padding-inline:15px}.wave{display:none}}@media(prefers-reduced-motion:no-preference){button:hover:not(:disabled){filter:brightness(.91)}}
+/* Bendras miesto fonas: tos pačios hero scenos dalis be žmogaus. */
+body{
+  background-color:#eef4fa;
+  background-image:linear-gradient(180deg,rgba(238,244,250,0) 0%,rgba(238,244,250,.16) 52svh,#eef4fa 102svh),linear-gradient(100deg,rgba(246,249,252,.84),rgba(240,246,252,.70) 54%,rgba(234,242,250,.58)),url("./miesto-fonas.webp");
+  background-repeat:no-repeat;
+  background-position:top center,top center,50% 38%;
+  background-size:100% 100%,100% 100%,cover;
+  background-attachment:fixed;
+}
+@media(max-width:780px){
+  body{background-attachment:scroll;background-position:top center;background-size:100% 100%,100% 100%,max(100vw,100svh) auto}
+}
+@media print{body{background:#fff}}
+
