@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f5f7f4">
+<title>Laisvas laikas · Rezervavimo demonstracija</title>
+<link rel="icon" href="../filmu-vertejas-v20/marijaus-zenkliukas.png">
+<style>
+*{box-sizing:border-box} :root{font:16px/1.5 system-ui,sans-serif;color:#142e26;background:#f5f7f4;--ink:#142e26;--muted:#52645d;--rule:#d8e2db;--green:#226044;--paper:#fff} body{margin:0} header{border-bottom:1px solid var(--rule);background:#fff} .top,.wrap{max-width:1080px;margin:auto;padding:16px 24px} .top{display:flex;justify-content:space-between;align-items:center;gap:12px} .brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:var(--ink)} img{width:28px;height:28px;object-fit:contain} .tag,.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:100px;font-size:.875rem;line-height:1.35;font-weight:700;background:#e6efe7;color:#23593f} .badge.closed,.badge.past{background:#edf0ee;color:#52645d}.badge.booked{background:#f8e9dc;color:#70380e}.wrap{padding-top:36px;padding-bottom:60px}.hero{padding:24px 0 28px}.hero h1{font-size:clamp(2rem,6vw,4rem);line-height:1.08;letter-spacing:-.055em;margin:8px 0 13px}.eyebrow{font-size:.875rem;font-weight:800;letter-spacing:.07em;color:var(--green)} .hero p,p{margin:0;color:var(--muted)} .grid{display:grid;grid-template-columns:1fr 1.16fr;gap:22px;align-items:start}.panel{background:#fff;border:1px solid var(--rule);border-radius:20px;padding:24px;min-width:0;box-shadow:0 6px 26px #142e2607}.panel h2{margin:0 0 7px;letter-spacing:-.025em;font-size:1.35rem}.panel p{margin-bottom:16px} form{display:grid;gap:15px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields>*{min-width:0} label{display:grid;gap:5px;font-weight:680;font-size:.9rem} input{width:100%;min-width:0;min-height:44px;border:1px solid #aebfb4;border-radius:10px;padding:9px 10px;color:var(--ink);background:#fff;font:inherit;font-weight:400} button,.button{border:1px solid transparent;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px 13px;cursor:pointer;background:var(--green);color:white;text-decoration:none;font:inherit;font-weight:720} button:disabled{opacity:.55;cursor:wait}.secondary{background:white;color:var(--ink);border-color:#b8c8bd}.quiet{background:transparent;color:var(--green);text-decoration:underline;border-color:transparent}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.notice{padding:12px 14px;border:1px solid var(--rule);background:#eaf3eb;border-radius:11px;color:#234c38}.notice.error{background:#fff0eb;color:#863a27;border-color:#efc9bb}.notice[hidden], [hidden]{display:none!important}.linkbox{display:grid;gap:7px;min-width:0;margin:13px 0}.slot{padding:14px 0;border-top:1px solid var(--rule)}.slot:first-child{margin-top:8px}.slothead{display:flex;justify-content:space-between;align-items:start;gap:9px}.slot strong,.booking strong{overflow-wrap:anywhere}.slot .details{margin:5px 0 9px;overflow-wrap:anywhere}.empty{padding:20px 14px;border:1px dashed #b5c3ba;border-radius:11px}.client{max-width:590px;margin:auto}.booking{border-radius:15px;background:#edf5ee;padding:18px;margin:12px 0 18px;font-size:1.12rem}.booking p{margin:6px 0 0}.panel small{color:var(--muted);font-size:.875rem}.foot{margin-top:20px;text-align:center;color:var(--muted);font-size:.875rem} :focus-visible{outline:3px solid #17825e;outline-offset:3px} @media(max-width:740px){.grid{grid-template-columns:1fr}.wrap,.top{padding-left:16px;padding-right:16px}.wrap{padding-top:14px}.panel{padding:18px}.hero{padding:20px 1px}.actions>*{flex:1 1 auto}}
+
+/* Bendras miesto fonas: tos pačios hero scenos dalis be žmogaus. */
+body{
+  background-color:#eef4fa;
+  background-image:linear-gradient(180deg,rgba(238,244,250,0) 0%,rgba(238,244,250,.16) 52svh,#eef4fa 102svh),linear-gradient(100deg,rgba(246,249,252,.84),rgba(240,246,252,.70) 54%,rgba(234,242,250,.58)),url("../filmu-vertejas-v20/miesto-fonas.webp");
+  background-repeat:no-repeat;
+  background-position:top center,top center,50% 38%;
+  background-size:100% 100%,100% 100%,cover;
+  background-attachment:fixed;
+}
+@media(max-width:780px){
+  body{background-attachment:scroll;background-position:top center;background-size:100% 100%,100% 100%,max(100vw,100svh) auto}
+}
+@media print{body{background:#fff}}
+
+/* Vienas grįžimo į pagrindinį puslapį valdiklis visiems įrankiams. */
+.irankiu-kelias {
+  box-sizing:border-box; width:100%; min-width:0; margin:0;
+  display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .9rem;
+  padding:.55rem clamp(1rem,3vw,2.5rem) .4rem;
+  font:500 .9rem/1.35 system-ui,sans-serif;
+}
+.irankiu-kelias .i-pradzia {
+  box-sizing:border-box; display:inline-flex; align-items:center; gap:.5rem;
+  min-height:44px; padding:.55rem .95rem; border-radius:999px;
+  color:#182c47; font-weight:740; text-decoration:none; white-space:nowrap;
+  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(223,237,254,.91));
+  border:1px solid #8da7c3; box-shadow:0 3px 12px rgba(27,52,84,.14);
+}
+.irankiu-kelias .i-pradzia:visited { color:#182c47; }
+.irankiu-kelias .i-pradzia:hover { background:#fff; border-color:#426b96; }
+.irankiu-kelias .i-pradzia:focus-visible { outline:3px solid #214f87; outline-offset:3px; }
+.irankiu-kelias .i-pradzia svg { flex:none; width:18px; height:18px; }
+.irankiu-kelias .privati-zinute {
+  color:#243b58; background:rgba(247,251,255,.94);
+  padding:.32rem .56rem; border-radius:.45rem; font-size:.8rem;
+}
+@media print { .irankiu-kelias { display:none !important; } }
+
+[hidden]{display:none!important}.demo{max-width:680px}.demo .description{margin-top:0}.demo .slot{margin-top:12px}.demo .actions button,.demo .actions .button{min-height:44px}.demo .slot .details{margin:.45rem 0}.demo .status{min-height:1.55em;margin-bottom:0}.demo .journey{font-size:.875rem;letter-spacing:.075em;color:#356247;font-weight:700;margin:0 0 .4rem}.demo h2:focus{outline:none}.demo button:focus-visible{outline:2px solid #214f87;outline-offset:3px}.privacy{color:#394e44;margin-top:12px}
+</style>
+</head>
+<body>
+<header><div class="top"><a href="./" class="brand"><img src="../filmu-vertejas-v20/marijaus-zenkliukas.png" alt="">Laisvas laikas</a><span class="tag">Demonstracija</span></div></header>
+<nav class="irankiu-kelias" aria-label="Grįžimas į pagrindinę svetainę"><a class="i-pradzia" href="https://marijus-skaitmeniniai-irankiai.tonedpeanut4.chatgpt.site/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M10 20v-6h4v6"/></svg><span>Į pradžią</span></a></nav>
+<main class="wrap">
+ <section class="hero"><span class="eyebrow">DARBO KALENDORIUS</span><h1>Atsilaisvino vizitas?</h1><p>Pasiūlyk laisvą vizito laiką ir parodyk, kaip jį rezervuotų klientas.</p></section>
+ <section class="panel demo" aria-labelledby="demo-title">
+  <p class="journey" id="journey">SAVININKO VAIZDAS</p>
+  <h2 id="demo-title" tabindex="-1">Vienas laisvas laikas</h2>
+  <p class="description" id="explain">Pirmiausia sukurk išgalvotą pasiūlymą. Tada pamatysi tą patį laiką kliento akimis.</p>
+  <article class="slot" aria-label="Išgalvotas vizito pavyzdys">
+   <div class="slothead"><strong>Konsultacija</strong><span class="badge" id="badge">Pavyzdys</span></div>
+   <div class="details">Rytoj, 15:30 Lietuvos laiku · 30 min.</div>
+  </article>
+  <div class="actions"><button type="button" id="action">Išbandyti laiko pasiūlymą</button></div>
+  <p class="status" id="status" role="status" aria-atomic="true"></p>
+ </section>
+ <p class="privacy"><strong>Tik demonstracija.</strong> Tikrų laikų, rezervacijų ir kontaktų čia nėra. Veikiantis kalendorius šiuo metu privatus.</p>
+</main>
+<script>
+'use strict';
+(()=>{
+ const el=id=>document.getElementById(id);
+ const states=[
+  {mode:'SAVININKO VAIZDAS',heading:'Vienas laisvas laikas',explain:'Pirmiausia sukurk išgalvotą pasiūlymą. Tada pamatysi tą patį laiką kliento akimis.',badge:'Pavyzdys',label:'Išbandyti laiko pasiūlymą',note:'',color:''},
+  {mode:'KLIENTO VAIZDAS',heading:'Klientas mato tik šį laiką',explain:'Tai vieno vizito pasiūlymas, ne visas kalendorius. Išbandyk, kaip pasikeistų jo būsena rezervavus.',badge:'Laisvas',label:'Išbandyti rezervavimą',note:'Pavyzdys atvertas klientui. Tikra nuoroda nesukurta.',color:'open'},
+  {mode:'BANDYMO REZULTATAS',heading:'Vizitas rezervuotas demonstracijoje',explain:'Šis pavyzdys nebesiūlomas kitam klientui. Tikrame kalendoriuje niekas nepakeista.',badge:'Rezervuota',label:'Pradėti bandymą iš naujo',note:'Pavyzdžio būsena pasikeitė. Duomenys niekur nesiųsti.',color:'booked'}
+ ];
+ let step=0;
+ el('action').addEventListener('click',()=>{
+  step=(step+1)%states.length;const s=states[step];
+  el('journey').textContent=s.mode;el('demo-title').textContent=s.heading;
+  el('explain').textContent=s.explain;el('badge').textContent=s.badge;
+  el('badge').className='badge '+s.color;el('action').textContent=s.label;el('status').textContent=s.note;
+ });
+})();
+</script>
+<noscript><p class="wrap">Interaktyviam bandymui reikia „JavaScript“. Tikra rezervacija nevykdoma.</p></noscript>
+</body>
+</html>
